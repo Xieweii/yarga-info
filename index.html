@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ООО «ЯРГА» — поставки технической продукции и оборудования</title>
+  <meta name="description" content="ООО «ЯРГА» — поставки технической продукции и оборудования для B2B. Работаем по спецификациям, подбираем решения и сопровождаем документы."/>
+  <style>
+    :root{
+      --bg: #0b0f14;
+      --card: rgba(255,255,255,0.06);
+      --card2: rgba(255,255,255,0.08);
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.70);
+      --line: rgba(255,255,255,0.12);
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+      --r: 20px;
+      --max: 1120px;
+      --ring: rgba(255,255,255,0.22);
+    }
+    *{ box-sizing: border-box; }
+    body{ margin:0; font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif; color: var(--text); background: var(--bg);}
+    a{ color: inherit; text-decoration: none; }
+    .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 16px; }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      height: 48px; padding: 0 18px; border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.08);
+      box-shadow: var(--shadow);
+      font-weight: 700; font-size: 14px;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      cursor: pointer;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.18);}
+    .btn.primary{ background: rgba(255,255,255,0.92); color: #0b0f14; border-color: rgba(255,255,255,0.92);}
+    .btn.primary:hover{ background: #fff; border-color:#fff;}
+    .badge{
+      display:inline-flex; align-items:center;
+      padding: 7px 10px; border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.06);
+      font-size: 12px; color: var(--muted);
+      margin: 0 8px 8px 0;
+      white-space: nowrap;
+    }
+    .card{
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+    }
+    .p{ padding: 18px; }
+    .h1{ margin:0; font-size: 34px; line-height: 1.08; letter-spacing: -0.03em; }
+    .h2{ font-size: 28px; line-height: 1.15; margin: 0; letter-spacing: -0.02em; }
+    .lead{ margin: 10px 0 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+    .small{ font-size: 12px; color: var(--muted); }
+    .hero{ position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+    .hero::before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        linear-gradient(180deg, rgba(11,15,20,0.78), rgba(11,15,20,0.92)),
+        url("./bg.png") center/cover no-repeat;
+      transform: scale(1.02);
+    }
+    .hero .wrap{ position: relative; padding: 56px 16px 40px; }
+    .hero-grid{ display:grid; gap: 16px; grid-template-columns: 1fr; align-items:start; }
+    .stats{ display:grid; gap: 10px; grid-template-columns: 1fr; margin-top: 16px; }
+    .stat{ border: 1px solid var(--line); background: rgba(255,255,255,0.06); border-radius: var(--r); padding: 14px; }
+    .stat .k{ font-size: 12px; color: var(--muted); }
+    .stat .v{ margin-top: 6px; font-size: 16px; font-weight: 800; }
+    .stat .h{ margin-top: 4px; font-size: 12px; color: var(--muted); }
+    section{ padding: 44px 0; }
+    section.alt{ background: rgba(255,255,255,0.03); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);}
+    .grid2, .grid4{ display:grid; gap: 12px; grid-template-columns: 1fr; margin-top: 16px; }
+    .item-title{ font-weight: 800; margin: 0; font-size: 15px; }
+    .item-text{ margin: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .contact-grid{ display:grid; gap: 12px; grid-template-columns: 1fr; margin-top: 16px; }
+    .rowline{ display:flex; gap: 10px; align-items:flex-start; }
+    .icon{
+      width: 34px; height: 34px; border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.06);
+      display:flex; align-items:center; justify-content:center;
+      font-size: 14px; color: var(--muted);
+      flex: 0 0 auto;
+    }
+    .field{ display:grid; gap: 6px; margin-top: 10px; }
+    .field label{ font-size: 12px; color: var(--muted); }
+    input, textarea{
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      padding: 12px 14px;
+      outline: none;
+    }
+    textarea{ min-height: 120px; resize: vertical; }
+    input:focus, textarea:focus{ border-color: var(--ring); }
+    footer{ padding: 22px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .frow{ display:flex; flex-direction: column; gap: 8px; }
+    @media (min-width: 860px){
+      .hero-grid{ grid-template-columns: 1.1fr 0.9fr; }
+      .stats{ grid-template-columns: repeat(3, 1fr); }
+      .grid2{ grid-template-columns: repeat(2, 1fr); }
+      .grid4{ grid-template-columns: repeat(4, 1fr); }
+      .contact-grid{ grid-template-columns: 1fr 1fr; }
+      .frow{ flex-direction: row; justify-content: space-between; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <span class="badge">Поставка технической продукции</span>
+        <span class="badge">Оборудование и комплектующие</span>
+        <span class="badge">Комплектация по спецификациям</span>
+        <span class="badge">B2B документооборот</span>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <h1 class="h1">ООО «ЯРГА»</h1>
+          <p class="lead">
+            Поставки технической продукции и оборудования для предприятий.
+            Работаем по спецификациям, подбираем решения под задачу и сопровождаем сделки документами.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+            <a class="btn primary" href="#contacts">Оставить заявку</a>
+            <a class="btn" href="#services">Направления</a>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <div class="k">Подход</div>
+              <div class="v">по спецификации</div>
+              <div class="h">фиксируем параметры</div>
+            </div>
+            <div class="stat">
+              <div class="k">Контроль</div>
+              <div class="v">прозрачно</div>
+              <div class="h">статус на каждом этапе</div>
+            </div>
+            <div class="stat">
+              <div class="k">Формат</div>
+              <div class="v">B2B</div>
+              <div class="h">договор, счёт, УПД</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="p">
+            <div style="font-weight:800; margin-bottom:10px;">Что вы получаете</div>
+            <div class="small" style="line-height:1.7;">
+              • Подбор позиций по параметрам и кросс-референсы (по запросу)<br/>
+              • Проверка наличия, сроков и условий поставки<br/>
+              • Согласование аналогов до заказа<br/>
+              • Сопроводительные и закрывающие документы<br/>
+              • Доставка по согласованию
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <h2 class="h2">Направления работы</h2>
+      <p class="lead">Коротко и по делу — то, с чем к нам чаще всего приходят.</p>
+      <div class="grid2">
+        <div class="card"><div class="p">
+          <p class="item-title">Поставка оборудования</p>
+          <p class="item-text">Промышленное, измерительное и иное техническое оборудование — под запрос и бюджет.</p>
+        </div></div>
+        <div class="card"><div class="p">
+          <p class="item-title">Комплектующие и расходные материалы</p>
+          <p class="item-text">Подбор и поставка позиций под ваш проект. Аналоги — только после согласования.</p>
+        </div></div>
+        <div class="card"><div class="p">
+          <p class="item-title">Комплектация проектов</p>
+          <p class="item-text">Консолидация позиций, оптимизация сроков, единая спецификация.</p>
+        </div></div>
+        <div class="card"><div class="p">
+          <p class="item-title">Сопровождение</p>
+          <p class="item-text">Договорная работа, счета, УПД/накладные, закрывающие документы.</p>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="process">
+    <div class="wrap">
+      <h2 class="h2">Как работаем</h2>
+      <p class="lead">Понятный процесс и контроль на каждом шаге.</p>
+      <div class="grid4">
+        <div class="card"><div class="p">
+          <div class="small" style="font-weight:800;">01</div>
+          <p class="item-title" style="margin-top:8px;">Запрос</p>
+          <p class="item-text">Позиции/параметры, количество, срок, город доставки.</p>
+        </div></div>
+        <div class="card"><div class="p">
+          <div class="small" style="font-weight:800;">02</div>
+          <p class="item-title" style="margin-top:8px;">КП</p>
+          <p class="item-text">Варианты по срокам и цене. Уточнения по спецификации.</p>
+        </div></div>
+        <div class="card"><div class="p">
+          <div class="small" style="font-weight:800;">03</div>
+          <p class="item-title" style="margin-top:8px;">Заказ</p>
+          <p class="item-text">Согласование, договор/счёт, подтверждение условий.</p>
+        </div></div>
+        <div class="card"><div class="p">
+          <div class="small" style="font-weight:800;">04</div>
+          <p class="item-title" style="margin-top:8px;">Поставка</p>
+          <p class="item-text">Комплектация, отгрузка, документы.</p>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="contacts">
+    <div class="wrap">
+      <h2 class="h2">Контакты и заявка</h2>
+      <p class="lead">Оставьте заявку — она придёт на корпоративную почту.</p>
+
+      <div class="contact-grid">
+        <div class="card"><div class="p">
+          <div class="rowline">
+            <div class="icon">☎</div>
+            <div>
+              <div class="small">Телефон</div>
+              <div style="font-weight:900; margin-top:4px;">+7 (963) 663-90-95</div>
+            </div>
+          </div>
+          <div class="rowline" style="margin-top:12px;">
+            <div class="icon">✉</div>
+            <div>
+              <div class="small">E-mail</div>
+              <div style="font-weight:900; margin-top:4px;">infoyarga@yandex.ru</div>
+            </div>
+          </div>
+          <div class="rowline" style="margin-top:12px;">
+            <div class="icon">⌖</div>
+            <div>
+              <div class="small">Адрес</div>
+              <div style="font-weight:900; margin-top:4px; line-height:1.4;">
+                108827, г. Москва, вн. тер. г. муниципальный округ Краснопахорский,<br/>
+                п. Дорожно-ремонтного пункта-3, д. 2Б, стр.1
+              </div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:12px; background: rgba(255,255,255,0.04);">
+            <div class="p">
+              <div style="font-weight:800;">Подсказка для заявки</div>
+              <div class="small" style="margin-top:8px; line-height:1.7;">
+                PN/наименование — __<br/>
+                Кол-во — __<br/>
+                Срок — __<br/>
+                Город доставки — __<br/>
+                Документы — __
+              </div>
+            </div>
+          </div>
+        </div></div>
+
+        <div class="card"><div class="p">
+          <div style="font-weight:900; margin-bottom:10px;">Форма заявки</div>
+          <form action="https://formsubmit.co/infoyarga@yandex.ru" method="POST">
+            <input type="hidden" name="_subject" value="Заявка с сайта ООО «ЯРГА»" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_next" value="thanks.html" />
+
+            <div class="field">
+              <label>Компания</label>
+              <input name="Компания" placeholder="ООО/АО ..." required />
+            </div>
+            <div class="field">
+              <label>Контактное лицо</label>
+              <input name="Контакт" placeholder="Имя" required />
+            </div>
+            <div class="field">
+              <label>Телефон</label>
+              <input name="Телефон" placeholder="+7 ..." />
+            </div>
+            <div class="field">
+              <label>E-mail</label>
+              <input type="email" name="E-mail" placeholder="name@company.ru" required />
+            </div>
+            <div class="field">
+              <label>Запрос</label>
+              <textarea name="Запрос" placeholder="Перечень позиций, количество, срок, город доставки..." required></textarea>
+            </div>
+
+            <button class="btn primary" type="submit" style="width:100%; margin-top:12px;">Отправить заявку</button>
+            <div class="small" style="margin-top:10px; line-height:1.6;">
+              В первый раз FormSubmit попросит подтвердить e-mail (придёт письмо на infoyarga@yandex.ru).
+            </div>
+          </form>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="frow">
+        <div>© <span id="y"></span> ООО «ЯРГА». Все права защищены.</div>
+        <div class="small">ОГРН 1227700267410 • ИНН 7751222433</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth'}); }
+      });
+    });
+  </script>
+</body>
+</html>
